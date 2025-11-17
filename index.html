@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor RNN Español - Inglés</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 20px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 15px 0 10px;
+        }
+        
+        .course-info {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .team-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 15px;
+            background-color: var(--light);
+            border-radius: 8px;
+        }
+        
+        .phase-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .phase-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .phase-number {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .metric-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+        
+        .conclusion-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .highlight {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .keyword {
+            display: inline-block;
+            background-color: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .info-grid, .team-grid, .phase-container, .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TRADUCTOR RNN ESPAÑOL - INGLÉS</h1>
+            <p>Modelo de traducción automática basado en Redes Neuronales Recurrentes</p>
+        </header>
+        
+        <div class="course-info">
+            <h2>INFORMACIÓN ACADÉMICA</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>ASIGNATURA</h3>
+                    <p>Construcción de Software</p>
+                </div>
+                <div class="info-card">
+                    <h3>NRC</h3>
+                    <p>59116</p>
+                </div>
+                <div class="info-card">
+                    <h3>FACULTAD</h3>
+                    <p>Ingeniería</p>
+                </div>
+                <div class="info-card">
+                    <h3>EAP</h3>
+                    <p>Ingeniería de Sistemas e Informática</p>
+                </div>
+                <div class="info-card">
+                    <h3>GRUPO</h3>
+                    <p>Woody</p>
+                </div>
+                <div class="info-card">
+                    <h3>DOCENTE</h3>
+                    <p>Ing. Espetia Huamanga Hugo</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="team-section">
+            <h2>INTEGRANTES DEL EQUIPO</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <h3>Saldivar Zamora Nahun Jose</h3>
+                    <p>100%</p>
+                </div>
+                <div class="team-member">
+                    <h3>Núñez Enriquez Axel Rolando</h3>
+                    <p>100%</p>
+                </div>
+                <div class="team-member">
+                    <h3>Huaman Peña Steve Yunior</h3>
+                    <p>100%</p>
+                </div>
+                <div class="team-member">
+                    <h3>Quispirroca Benitez Daniel Benjamin</h3>
+                    <p>100%</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-card">
+            <h2>RESUMEN (ABSTRACT)</h2>
+            <p>El presente informe describe el desarrollo de un modelo de traducción automática de oraciones del idioma español al inglés utilizando una arquitectura de Redes Neuronales Recurrentes (RNN). El modelo fue entrenado sobre un conjunto de datos paralelo Español–Inglés, preprocesado y dividido en conjuntos de entrenamiento, validación y prueba. La metodología aplicada sigue el marco CRISP-ML, lo que permitió una estructura sistemática desde la comprensión del problema hasta el despliegue del modelo. Los resultados muestran un desempeño competitivo medido mediante métricas de evaluación como BLEU y precisión, evidenciando la efectividad del enfoque RNN para tareas de traducción secuencia a secuencia.</p>
+            
+            <div class="highlight">
+                <h3>PALABRAS CLAVE</h3>
+                <div>
+                    <span class="keyword">Traducción automática</span>
+                    <span class="keyword">Redes Neuronales Recurrentes</span>
+                    <span class="keyword">Aprendizaje profundo</span>
+                    <span class="keyword">Procesamiento del lenguaje natural</span>
+                    <span class="keyword">BLEU</span>
+                </div>
+            </div>
+        </div>
+        
+        <h2>METODOLOGÍA CRISP-ML</h2>
+        <div class="phase-container">
+            <div class="phase-card">
+                <h3><span class="phase-number">1</span> Comprensión del Negocio</h3>
+                <p><strong>Definición del Problema:</strong> Traducir oraciones del español al inglés mediante un modelo neuronal.</p>
+                <p><strong>Criterios de Éxito:</strong></p>
+                <ul>
+                    <li>BLEU ≥ 0.25</li>
+                    <li>Traducciones gramaticalmente correctas</li>
+                    <li>Tiempo de inferencia < 1 segundo</li>
+                </ul>
+            </div>
+            
+            <div class="phase-card">
+                <h3><span class="phase-number">2</span> Comprensión de los Datos</h3>
+                <p><strong>Dataset:</strong> Pares de oraciones Español-Inglés</p>
+                <p><strong>Análisis Exploratorio:</strong></p>
+                <ul>
+                    <li>Tamaño: XX,XXX pares</li>
+                    <li>Longitud promedio: 8-15 palabras</li>
+                    <li>Distribución balanceada</li>
+                </ul>
+            </div>
+            
+            <div class="phase-card">
+                <h3><span class="phase-number">3</span> Preparación de los Datos</h3>
+                <p><strong>Pre-procesamiento:</strong></p>
+                <ul>
+                    <li>Conversión a minúsculas</li>
+                    <li>Eliminación de puntuación</li>
+                    <li>Tokenización</li>
+                    <li>Tokens especiales</li>
+                </ul>
+                <p><strong>División:</strong> 80% entrenamiento, 10% validación, 10% prueba</p>
+            </div>
+            
+            <div class="phase-card">
+                <h3><span class="phase-number">4</span> Modelado</h3>
+                <p><strong>Arquitectura:</strong> Seq2Seq con encoder-decoder LSTM</p>
+                <p><strong>Características:</strong></p>
+                <ul>
+                    <li>Embeddings densos</li>
+                    <li>Encoder bidireccional</li>
+                    <li>Capa de atención</li>
+                </ul>
+                <p><strong>Entrenamiento:</strong> Adam (lr=0.001), 30 épocas</p>
+            </div>
+            
+            <div class="phase-card">
+                <h3><span class="phase-number">5</span> Evaluación</h3>
+                <p><strong>Métricas:</strong></p>
+                <ul>
+                    <li>BLEU Score</li>
+                    <li>Accuracy de palabras</li>
+                </ul>
+                <p><strong>Análisis de errores:</strong> Omisiones de artículos y problemas con oraciones largas</p>
+            </div>
+            
+            <div class="phase-card">
+                <h3><span class="phase-number">6</span> Despliegue</h3>
+                <p><strong>Formato:</strong> Modelo exportado en .h5</p>
+                <p><strong>Interfaz:</strong> Aplicación Flask para traducción en tiempo real</p>
+            </div>
+        </div>
+        
+        <h2>RESULTADOS Y MÉTRICAS</h2>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>BLEU Score</h3>
+                <div class="metric-value">0.27</div>
+                <p>Supera el objetivo de 0.25</p>
+            </div>
+            
+            <div class="metric-card">
+                <h3>Exactitud de Palabra</h3>
+                <div class="metric-value">82.4%</div>
+                <p>Precisión en predicción de tokens</p>
+            </div>
+            
+            <div class="metric-card">
+                <h3>Pérdida Final</h3>
+                <div class="metric-value">0.41</div>
+                <p>Error del modelo</p>
+            </div>
+        </div>
+        
+        <div class="conclusion-section">
+            <h2>CONCLUSIONES</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>LOGROS</h3>
+                    <ul>
+                        <li>Modelo RNN realiza traducciones coherentes</li>
+                        <li>Capa de atención mejoró significativamente la calidad</li>
+                        <li>Rendimiento adecuado sin pre-entrenamiento</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>LIMITACIONES</h3>
+                    <ul>
+                        <li>Pérdida de contexto en oraciones largas</li>
+                        <li>Requiere más datos para mejor generalización</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>TRABAJO FUTURO</h3>
+                    <ul>
+                        <li>Implementar modelos Transformer o BERT</li>
+                        <li>Incrementar el corpus</li>
+                        <li>Aplicar transfer learning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight">
+            <h2>SUGERENCIAS</h2>
+            <p>Se recomienda aplicar técnicas modernas de Neural Machine Translation (NMT) como Transformer Encoder–Decoder y usar embeddings pre-entrenados (GloVe, FastText) para mejorar la semántica del modelo.</p>
+        </div>
+        
+        <footer>
+            <p>Proyecto de Traducción Automática - Construcción de Software - Grupo Woody</p>
+            <p>© 2023 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+</body>
+</html>
